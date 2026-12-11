@@ -1,0 +1,435 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Yield look: "the pass". Borrowed from the kitchen itself: order tickets, thermal paper, rubber stamps.
+  - Surfaces: charcoal, layered by lightness, with hairline borders and small, square-ish corners.
+  - Paper: a warm cream used for tickets (costing cards) and for ink-on-paper moments.
+  - Tomato red is the brand: the logo, primary buttons, highlights. Red ink on a ticket also means "look at this",
+    so warnings use a deeper red and always come with an icon or a stamp, never colour alone.
+  - Basil green means money and "on target".
+  - Type: Archivo, condensed and heavy for headlines and big numbers, normal width for the interface;
+    JetBrains Mono with tabular figures for every number in a table, a form or on a ticket.
+*/
+:root {
+  color-scheme: dark;
+  --radius: 0.25rem;
+
+  --background: oklch(0.19 0.002 70);
+  --foreground: oklch(0.95 0.01 85);
+  --card: oklch(0.225 0.002 70);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.245 0.003 70);
+  --popover-foreground: var(--foreground);
+  --raised: oklch(0.26 0.003 70);
+
+  /* Thermal paper and its ink */
+  --paper: oklch(0.955 0.016 85);
+  --paper-line: oklch(0.2 0 0 / 0.16);
+  --ink: oklch(0.2 0.003 70);
+  --ink-muted: oklch(0.45 0.01 70);
+
+  /* Brand: tomato */
+  --brand: oklch(0.67 0.215 34);
+  --brand-foreground: oklch(0.18 0.01 40);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.17 0.01 40);
+
+  /* Money and margin: basil */
+  --money: oklch(0.8 0.15 138);
+  --money-soft: oklch(0.8 0.15 138 / 0.13);
+
+  --secondary: oklch(0.27 0.003 70);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.27 0.003 70);
+  --muted-foreground: oklch(0.72 0.012 80);
+  --accent: oklch(0.29 0.004 70);
+  --accent-foreground: oklch(0.97 0.008 85);
+
+  /* Warnings: deeper red ink, always with an icon or stamp */
+  --destructive: oklch(0.68 0.2 27);
+  --destructive-foreground: oklch(0.17 0.02 27);
+  --destructive-soft: oklch(0.68 0.2 27 / 0.14);
+  --warning: var(--destructive);
+
+  --border: oklch(1 0 0 / 0.09);
+  --border-strong: oklch(1 0 0 / 0.17);
+  --input: oklch(1 0 0 / 0.12);
+  --ring: oklch(0.67 0.215 34 / 0.6);
+
+  --chart-1: var(--money);
+  --chart-2: var(--brand);
+  --chart-3: var(--destructive);
+  --chart-4: oklch(0.85 0.03 85);
+  --chart-5: oklch(0.6 0.01 80);
+
+  --sidebar: oklch(0.165 0.002 70);
+  --sidebar-foreground: oklch(0.84 0.01 85);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(1 0 0 / 0.06);
+  --sidebar-accent-foreground: oklch(0.97 0.008 85);
+  --sidebar-border: oklch(1 0 0 / 0.07);
+  --sidebar-ring: var(--ring);
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: 'Archivo Variable', 'Arial Narrow', ui-sans-serif, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 6px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-raised: var(--raised);
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-money: var(--money);
+  --color-money-soft: var(--money-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background: var(--background);
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: oklch(0.67 0.215 34 / 0.4);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 0.16) transparent;
+  }
+}
+
+/* Every number in a table, a form or on a ticket: monospaced, tabular, so columns line up. */
+@utility num {
+  font-family: --theme(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on, 'zero' off;
+  letter-spacing: -0.02em;
+}
+
+/* Display type: page titles and headline numbers. Heavy, condensed, upper case, like a pass ticket header. */
+@utility display {
+  font-family: --theme(--font-display);
+  font-weight: 860;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.9;
+}
+
+/* Wide, heavy capitals for small labels and the wordmark. */
+@utility wide {
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Small monospaced label: "SUPPLIER PRICES", "#0412 · 18:42". */
+@utility label {
+  font-family: --theme(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* A raised charcoal panel. Under the cursor its border warms with a little tomato light
+   (--mx, --my and --glow are set by the pointer listener in fx.tsx). */
+@property --glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@utility surface {
+  --mx: -9999px;
+  --my: -9999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    radial-gradient(
+        280px circle at var(--mx) var(--my),
+        color-mix(in oklab, oklch(0.67 0.215 34 / 0.8) calc(var(--glow) * 100%), var(--border)),
+        var(--border) 72%
+      )
+      border-box;
+  box-shadow: 0 1px 0 0 oklch(1 0 0 / 0.03) inset;
+  transition: --glow 400ms ease;
+}
+
+/* A ticket printed on thermal paper, with punched top and bottom edges. The mask also cuts off shadows,
+   so put a shadow on a wrapper (see <Ticket>). */
+@utility ticket {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  --tooth: 7px;
+  --pitch: 20px;
+  mask:
+    radial-gradient(circle var(--tooth) at 50% 0, transparent 97%, #000) 0 0 / var(--pitch) 51% repeat-x,
+    radial-gradient(circle var(--tooth) at 50% 100%, transparent 97%, #000) 0 100% / var(--pitch) 51% repeat-x;
+}
+
+/* Dashed rule, like the tear lines on a ticket. */
+@utility rule-dashed {
+  border: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.85;
+}
+
+/* Hard offset shadow for the boldest buttons. */
+@utility hard-shadow {
+  box-shadow: 4px 4px 0 var(--foreground);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--foreground);
+  }
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--foreground);
+  }
+}
+
+/* Faint vertical lines, like the ruled columns of an order pad. */
+@utility pad-lines {
+  background-image: repeating-linear-gradient(90deg, oklch(1 0 0 / 0.028) 0 1px, transparent 1px 120px);
+}
+
+/* ------------------------------------------------------------------- */
+/* Motion. Everything here is switched off for prefers-reduced-motion. */
+/* ------------------------------------------------------------------- */
+
+/* Rolling digits (see <Roll>): each digit is a column holding 0-9 twice, slid to the right row.
+   The digits are drawn in ::before, so the element's text stays the real value for copy, search and tests. */
+.roll-d {
+  position: relative;
+  display: inline-block;
+  height: 1lh;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.roll-d::after {
+  content: attr(data-d);
+  visibility: hidden;
+}
+.roll-d::before {
+  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+  position: absolute;
+  inset: 0 0 auto 0;
+  text-align: center;
+  white-space: pre;
+  transform: translateY(calc((var(--d) + 10) * -1lh));
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+.roll-in .roll-d::before {
+  animation: roll-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+@keyframes roll-in {
+  from {
+    transform: translateY(0);
+  }
+}
+
+/* A ticket feeding out of the printer: revealed top to bottom in steps, with a little jitter. */
+@utility print {
+  animation: print 1.5s steps(14, end) both;
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 -80px 100% -80px);
+    transform: translateY(-14px);
+  }
+  to {
+    clip-path: inset(0 -80px -160px -80px);
+    transform: translateY(0);
+  }
+}
+
+/* A rubber stamp landing: drops in big, slams down, shakes once. */
+@utility stamp-in {
+  animation: stamp-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(var(--stamp-rot, -12deg));
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--stamp-rot, -12deg));
+    filter: blur(0);
+  }
+  75% {
+    transform: scale(1.03) rotate(var(--stamp-rot, -12deg));
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(var(--stamp-rot, -12deg));
+  }
+}
+
+/* A band of text sliding past, like the scrolling display over a pass. */
+@utility marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Headline lines sliding up from behind a mask, one after another (--i is the line index). */
+.line-in > span {
+  display: block;
+  overflow: clip;
+}
+.line-in > span > span {
+  display: inline-block;
+  animation: line-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 110ms + 60ms);
+}
+@keyframes line-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Fade and rise once, on mount (staggered by --i). */
+@utility rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* App pages: their sections settle in one after another. */
+.page-enter > * {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.page-enter > *:nth-child(2) {
+  animation-delay: 50ms;
+}
+.page-enter > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+.page-enter > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+.page-enter > *:nth-child(n + 5) {
+  animation-delay: 200ms;
+}
+
+/* Scroll-linked reveal: rises into place as it enters the viewport (where supported). */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 20%;
+  }
+}
+
+/* The price ripple's travelling pulse: a short dash running along a path with pathLength=1. */
+.pulse-path {
+  stroke-dasharray: 0.18 1.3;
+  stroke-dashoffset: 0.18;
+  animation: pulse-travel 700ms cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+@keyframes pulse-travel {
+  from {
+    stroke-dashoffset: 0.18;
+  }
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}
+
+/* A blinking "on air" dot. */
+@utility live-dot {
+  animation: live 1.4s steps(2, jump-none) infinite;
+}
+@keyframes live {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

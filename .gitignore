@@ -1,0 +1,22 @@
+node_modules
+dist
+.output
+.tanstack
+.vinxi
+*.local
+.env
+coverage
+test-results
+playwright-report
+
+# Local database (PGlite folder), created on first start
+data/
+
+# Original photos stay on this computer; the compressed WebP copies made by `bun run images` are committed.
+images/*.png
+images/*.jpg
+images/*.jpeg
+.e2e-data/
+
+# Local dev helpers
+scripts/_*
