@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import { z } from 'zod'
 import { AllergenChips } from '@/components/allergens'
 import { DishImage } from '@/components/dish-image'
-import { FoodCost, Money, OverTargetBadge } from '@/components/money'
+import { FoodCost, Money } from '@/components/money'
 import { EmptyState, Page, PageHeader, Panel } from '@/components/page'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -199,7 +199,12 @@ function DishCard({ recipe: r, currency, showMoney }: { recipe: RecipeListItem; 
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <DishImage image={r.image} name={r.name} className="size-full transition-transform duration-500 group-hover:scale-[1.02]" sizes="(min-width: 1024px) 33vw, 100vw" />
-        {r.overTarget && <OverTargetBadge className="absolute top-2.5 left-2.5 shadow-sm" />}
+        {r.overTarget && (
+          // Solid tag: the table badge is translucent and gets lost on a photo.
+          <span className="label absolute top-2.5 left-2.5 rounded-sm bg-[oklch(0.56_0.21_29)] px-2 py-1 text-white shadow-[0_2px_8px_oklch(0_0_0/0.35)]">
+            Over target
+          </span>
+        )}
         {!r.onMenu && <span className="absolute top-2.5 right-2.5 rounded-full bg-card/90 px-2 py-0.5 text-[11.5px] text-muted-foreground">Off the menu</span>}
       </div>
       <div className="px-4 pt-3 pb-4">

@@ -11,6 +11,8 @@ list and every affected dish is recalculated before you apply it.
 The demo is **Harbor Street Kitchen**, a fictional bistro: 12 dishes, 10 batch recipes, 60 ingredients from
 4 suppliers, six months of price history and three months of sales.
 
+![The recipe editor: ingredient lines on the left, the live cost ticket on the right, stamped over target](docs/screenshots/recipe-editor.webp)
+
 ## What it does
 
 - **Ingredients as purchased.** Pack price and pack size ("6 × 1 gal, $124.00") become a cost per gram, millilitre
@@ -40,6 +42,19 @@ The demo is **Harbor Street Kitchen**, a fictional bistro: 12 dishes, 10 batch r
   a line showing what today's menu would have cost at each past month's prices.
 - **Team roles.** Owner, chef and viewer (below). Invitations are shared as links, so no email service is needed.
   A new sign-up gets a private copy of the sample kitchen to try things in.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.webp) | ![Menu pricing](docs/screenshots/menu-pricing.webp) |
+| **Dashboard.** Food cost against target, the monthly trend, and the dishes to reprice first. | **Menu pricing.** Every dish against its target, with the suggested price; prices edit inline. |
+| ![Supplier price import](docs/screenshots/price-import.webp) | ![What-if](docs/screenshots/what-if.webp) |
+| **Price import.** Rows matched to ingredients, each price change, and every dish it affects. | **What-if.** "Beef +15%": which dishes are pushed over target and the price that fixes them. |
+| ![Menu engineering](docs/screenshots/menu-engineering.webp) | ![Recipes](docs/screenshots/recipes.webp) |
+| **Menu engineering.** Stars, plowhorses, puzzles and dogs from sales and real margins. | **Recipes.** The menu as cards, with cost per portion, food cost and allergens. |
+
+![Landing page](docs/screenshots/landing.webp)
 
 ## Roles
 
@@ -138,10 +153,11 @@ Sample supplier price lists to try the import with are on the import page, and i
 
 ## Photos
 
-Photos live in `images/` at the project root (not committed). Until they exist, the app shows calm placeholders.
-After adding a photo, run `bun run images`: it makes a compressed WebP copy in `src/assets/images/` using the
-installed Chrome, and only those copies are committed. The prompts used to make the photos are in
-[docs/image-prompts.md](docs/image-prompts.md).
+The 13 photos (a chef for the landing page and one per dish) were made from the prompts in
+[docs/image-prompts.md](docs/image-prompts.md). The full-size originals live in `images/` at the project root and
+are not committed. `bun run images` makes a compressed WebP copy of each one in `src/assets/images/` using the
+installed Chrome (32 MB of PNG became 2.5 MB), and only those copies are committed. A dish without a photo shows a
+plain placeholder.
 
 ## Project layout
 
@@ -154,6 +170,7 @@ src/components    shared UI, including shadcn/ui components in components/ui
 drizzle/          SQL migrations
 e2e/              Playwright browser tests
 public/samples/   sample supplier price lists (CSV and Excel)
+docs/             photo prompts and the screenshots in this README
 ```
 
 ## Notes
